@@ -1,4 +1,4 @@
-{% extends 'base. html' %}
+{% extends 'base.html' %}
 
 {% block content %}
 <div class="card">
@@ -21,10 +21,10 @@
                 <td>{{ item.nome }}</td>
                 <td>{{ item.email }}</td>
                 <td>{{ item.total_matriculas }}</td>
-                <td>R$ {{ item. total_devido }}</td>
+                <td>R$ {{ item.total_devido }}</td>
                 <td class="status-pago">R$ {{ item.total_pago }}</td>
                 <td class="status-pendente">R$ {{ item.total_pendente }}</td>
-                <td><a href="/aluno/{{ item. id }}/historico/" class="btn">Ver Historico</a></td>
+                <td><a href="/aluno/{{ item.id }}/historico/" class="btn">Ver Historico</a></td>
             </tr>
             {% empty %}
             <tr>

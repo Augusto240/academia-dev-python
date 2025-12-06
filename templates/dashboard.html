@@ -1,4 +1,4 @@
-{% extends 'base. html' %}
+{% extends 'base.html' %}
 
 {% block content %}
 <div class="card">
@@ -39,10 +39,10 @@
             {% for aluno in alunos %}
             <tr>
                 <td>{{ aluno.nome }}</td>
-                <td>{{ aluno. email }}</td>
+                <td>{{ aluno.email }}</td>
                 <td>{{ aluno.cpf }}</td>
                 <td>{{ aluno.data_ingresso }}</td>
-                <td><a href="/aluno/{{ aluno. id }}/historico/" class="btn">Ver Historico</a></td>
+                <td><a href="/aluno/{{ aluno.id }}/historico/" class="btn">Ver Historico</a></td>
             </tr>
             {% empty %}
             <tr>
@@ -67,10 +67,10 @@
         <tbody>
             {% for curso in cursos %}
             <tr>
-                <td>{{ curso. nome }}</td>
+                <td>{{ curso.nome }}</td>
                 <td>{{ curso.carga_horaria }}h</td>
                 <td>R$ {{ curso.valor_inscricao }}</td>
-                <td>{% if curso. ativo %}Ativo{% else %}Inativo{% endif %}</td>
+                <td>{% if curso.ativo %}Ativo{% else %}Inativo{% endif %}</td>
             </tr>
             {% empty %}
             <tr>
