@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2>Historico do Aluno: {{ aluno.nome }}</h2>
+    <p><strong>Email:</strong> {{ aluno.email }}</p>
+    <p><strong>CPF:</strong> {{ aluno.cpf }}</p>
+    <p><strong>Data de Ingresso:</strong> {{ aluno.data_ingresso }}</p>
+</div>
+
+<div class="card">
+    <h2>Resumo Financeiro</h2>
+    <div class="stats">
+        <div class="stat-box">
+            <h3>R$ {{ total_devido }}</h3>
+            <p>Total Devido</p>
+        </div>
+        <div class="stat-box" style="background-color: #27ae60;">
+            <h3>R$ {{ total_pago }}</h3>
+            <p>Total Pago</p>
+        </div>
+        <div class="stat-box" style="background-color: #e67e22;">
+            <h3>R$ {{ total_pendente }}</h3>
+            <p>Total Pendente</p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Cursos Matriculados</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Curso</th>
+                <th>Carga Horaria</th>
+                <th>Valor</th>
+                <th>Data Matricula</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for matricula in matriculas %}
+            <tr>
+                <td>{{ matricula.curso.nome }}</td>
+                <td>{{ matricula.curso.carga_horaria }}h</td>
+                <td>R$ {{ matricula.curso.valor_inscricao }}</td>
+                <td>{{ matricula.data_matricula }}</td>
+                <td class="status-{{ matricula.status }}">{{ matricula.get_status_display }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">Nenhuma matricula encontrada.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<p><a href="/" class="btn">Voltar ao Dashboard</a></p>
+{% endblock %}
