@@ -1,0 +1,111 @@
+{% extends 'base. html' %}
+
+{% block content %}
+<div class="card">
+    <h2>Dashboard Geral</h2>
+    <div class="stats">
+        <div class="stat-box">
+            <h3>{{ total_alunos }}</h3>
+            <p>Total de Alunos</p>
+        </div>
+        <div class="stat-box">
+            <h3>{{ cursos_ativos }}</h3>
+            <p>Cursos Ativos</p>
+        </div>
+        <div class="stat-box" style="background-color: #27ae60;">
+            <h3>{{ matriculas_pagas }}</h3>
+            <p>Matriculas Pagas</p>
+        </div>
+        <div class="stat-box" style="background-color: #e67e22;">
+            <h3>{{ matriculas_pendentes }}</h3>
+            <p>Matriculas Pendentes</p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Alunos Cadastrados</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>CPF</th>
+                <th>Data de Ingresso</th>
+                <th>Acoes</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for aluno in alunos %}
+            <tr>
+                <td>{{ aluno.nome }}</td>
+                <td>{{ aluno. email }}</td>
+                <td>{{ aluno.cpf }}</td>
+                <td>{{ aluno.data_ingresso }}</td>
+                <td><a href="/aluno/{{ aluno. id }}/historico/" class="btn">Ver Historico</a></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">Nenhum aluno cadastrado. </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h2>Cursos Disponiveis</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Carga Horaria</th>
+                <th>Valor</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for curso in cursos %}
+            <tr>
+                <td>{{ curso. nome }}</td>
+                <td>{{ curso.carga_horaria }}h</td>
+                <td>R$ {{ curso.valor_inscricao }}</td>
+                <td>{% if curso. ativo %}Ativo{% else %}Inativo{% endif %}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">Nenhum curso cadastrado.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h2>Ultimas Matriculas</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Aluno</th>
+                <th>Curso</th>
+                <th>Data</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for matricula in matriculas %}
+            <tr>
+                <td>{{ matricula.aluno.nome }}</td>
+                <td>{{ matricula.curso.nome }}</td>
+                <td>{{ matricula.data_matricula }}</td>
+                <td class="status-{{ matricula.status }}">{{ matricula.get_status_display }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">Nenhuma matricula registrada.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
