@@ -105,4 +105,4 @@ academia_dev/
 └── README.md
 ```
 
-Desenvolvido para o processo seletivo de Estagio Python 2026.1 na TecnoTechS
+Desenvolvido para o processo seletivo de Estagio Python 2026.1 na TecnoTech
