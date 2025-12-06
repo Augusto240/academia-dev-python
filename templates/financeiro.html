@@ -1,0 +1,37 @@
+{% extends 'base. html' %}
+
+{% block content %}
+<div class="card">
+    <h2>Relatorio Financeiro</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Aluno</th>
+                <th>Email</th>
+                <th>Total Matriculas</th>
+                <th>Total Devido</th>
+                <th>Total Pago</th>
+                <th>Total Pendente</th>
+                <th>Acoes</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in financeiro %}
+            <tr>
+                <td>{{ item.nome }}</td>
+                <td>{{ item.email }}</td>
+                <td>{{ item.total_matriculas }}</td>
+                <td>R$ {{ item. total_devido }}</td>
+                <td class="status-pago">R$ {{ item.total_pago }}</td>
+                <td class="status-pendente">R$ {{ item.total_pendente }}</td>
+                <td><a href="/aluno/{{ item. id }}/historico/" class="btn">Ver Historico</a></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">Nenhum registro financeiro encontrado. </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
